@@ -1,13 +1,5 @@
 {
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "buildCommand": null,
-  "outputDirectory": ".",
   "framework": null,
-  "installCommand": null,
-  "devCommand": null,
-  "routes": [
-    {
-      "handle": "files"
-    }
-  ]
+  "buildCommand": null,
+  "outputDirectory": "."
 }
