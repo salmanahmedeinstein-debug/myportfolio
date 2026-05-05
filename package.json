@@ -1,0 +1,12 @@
+{
+  "name": "salman-ahmed-portfolio",
+  "version": "1.0.0",
+  "description": "Creative Developer Portfolio - Salman Ahmed",
+  "scripts": {
+    "dev": "vercel dev",
+    "build": "echo 'No build step needed for static HTML'"
+  },
+  "author": "Salman Ahmed",
+  "keywords": ["portfolio", "web-developer", "threejs", "gsap"],
+  "license": "MIT"
+}
