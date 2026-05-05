@@ -769,6 +769,13 @@
 </head>
 <body>
 
+    <noscript>
+        <div style="padding: 50px; text-align: center; color: white;">
+            <h1>Salman Ahmed Portfolio</h1>
+            <p>Please enable JavaScript to view this site.</p>
+        </div>
+    </noscript>
+
     <div class="scroll-progress"></div>
     <div class="cursor-dot"></div>
     <div class="cursor-ring"></div>
@@ -987,12 +994,31 @@
     </footer>
 
     <script>
-        // 1. Initial Loader
+        // 1. Initial Loader with fallback
         window.addEventListener('load', () => {
-            const tl = gsap.timeline();
-            tl.to(".loader-progress", { width: "100%", duration: 1.5 });
-            tl.to("#loader", { opacity: 0, duration: 0.8, pointerEvents: "none" });
-            tl.from(".hero-content > *", { opacity: 0, y: 30, stagger: 0.1, duration: 1 }, "-=0.5");
+            // Fallback - hide loader after 5 seconds regardless
+            setTimeout(() => {
+                document.getElementById('loader').style.opacity = '0';
+                document.getElementById('loader').style.pointerEvents = 'none';
+            }, 5000);
+            
+            if (typeof gsap !== 'undefined') {
+                const tl = gsap.timeline();
+                tl.to(".loader-progress", { width: "100%", duration: 1.5 });
+                tl.to("#loader", { opacity: 0, duration: 0.8, pointerEvents: "none" });
+                tl.from(".hero-content > *", { opacity: 0, y: 30, stagger: 0.1, duration: 1 }, "-=0.5");
+            }
+        });
+        
+        // Fallback hide loader on DOMContentLoaded in case load event doesn't fire
+        document.addEventListener('DOMContentLoaded', () => {
+            setTimeout(() => {
+                const loader = document.getElementById('loader');
+                if (loader && loader.style.opacity !== '0') {
+                    loader.style.opacity = '0';
+                    loader.style.pointerEvents = 'none';
+                }
+            }, 4000);
         });
 
         // 2. Lenis Smooth Scroll
